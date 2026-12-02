@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>portfolio · h14h</title>
+<meta name="description" content="Things Henry (h14hdotcom) has built and shipped: a Chicago pizza thickness map, a 3D AI model picker, MLB Goose Egg leaders and more.">
+<meta property="og:title" content="portfolio · h14h">
+<meta property="og:description" content="Things I've built and shipped on h14h.com.">
+<meta property="og:url" content="https://portfolio.h14h.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://portfolio.h14h.com/shots/pizza.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #282828; --bg-dark: #1e1e1e;
+  --fg: #d4be98; --fg-muted: #bdae93; --fg-dim: #7c6f64;
+  --link: #7daea3; --heading: #d8a657; --accent: #665c54; --border: #3c3836;
+  --green: #a9b665; --red: #ea6962; --yellow: #d8a657;
+  --c0: #282828; --c1: #ea6962; --c2: #a9b665; --c3: #d8a657;
+  --c4: #7daea3; --c5: #d3869b; --c6: #89b482; --c7: #d4be98;
+  --c8: #665c54; --c9: #ea6962; --c10: #a9b665; --c11: #d8a657;
+  --c12: #7daea3; --c13: #d3869b; --c14: #89b482; --c15: #d4be98;
+}
+</style>
+<link rel="stylesheet" href="https://fleet-theme.h14h.workers.dev/current.css">
+<style>
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0;
+  padding: 2.5rem 1rem 2rem;
+}
+.wrap { max-width: 64rem; margin: 0 auto; }
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus-visible { color: var(--yellow); text-decoration: underline; text-decoration-color: var(--yellow); outline: none; }
+
+header { margin-bottom: 2.25rem; }
+.crumb { color: var(--fg-dim); font-size: 0.85rem; }
+.crumb a { color: var(--fg-muted); }
+h1 {
+  margin: 0.35rem 0 0.25rem;
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: -0.02em;
+}
+h1 .count { color: var(--fg-dim); font-weight: 400; font-size: 0.55em; letter-spacing: 0; vertical-align: middle; margin-left: 0.4em; }
+.lede { margin: 0; color: var(--fg-muted); max-width: 46ch; }
+.stripe { display: flex; margin-top: 1rem; height: 4px; max-width: 12rem; }
+.stripe i { flex: 1; }
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  gap: 1.5rem;
+}
+.card {
+  --hue: var(--link);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+.card:hover, .card:focus-visible {
+  color: inherit;
+  text-decoration: none;
+  border-color: var(--hue);
+  transform: translateY(-2px);
+}
+.card:focus-visible { outline: 2px solid var(--hue); outline-offset: 2px; }
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--fg-dim);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bar .dot { width: 0.55rem; height: 0.55rem; background: var(--hue); flex-shrink: 0; }
+.bar .go { margin-left: auto; color: var(--hue); opacity: 0; transition: opacity 120ms ease; }
+.card:hover .go, .card:focus-visible .go { opacity: 1; }
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.meta { padding: 0.9rem 0.95rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+.name { font-weight: 700; color: var(--hue); font-size: 1.05rem; }
+.blurb { color: var(--fg-muted); margin: 0; }
+.tags { margin-top: auto; padding-top: 0.4rem; color: var(--fg-dim); font-size: 0.8rem; }
+.tags span + span::before { content: " · "; color: var(--accent); }
+
+.h1 { --hue: var(--c1); } .h2 { --hue: var(--c4); } .h3 { --hue: var(--c2); }
+.h4 { --hue: var(--c5); } .h5 { --hue: var(--c6); } .h6 { --hue: var(--c3); }
+
+footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .bar .go { transition: none; }
+  .card:hover, .card:focus-visible { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="crumb"><a href="https://h14h.com">h14h.com</a> / portfolio</div>
+<h1>things I've shipped<span class="count">[5]</span></h1>
+<p class="lede">Small, finished web projects, live and free to poke at. Click a card to open it.</p>
+<div class="stripe" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c3)"></i><i style="background:var(--c2)"></i><i style="background:var(--c6)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i></div>
+</header>
+
+<main>
+<ul class="grid">
+<li><a class="card h1" href="https://pizza.h14h.com">
+  <div class="bar"><span class="dot"></span>pizza.h14h.com<span class="go">open ↗</span></div>
+  <img class="shot" src="shots/pizza.webp" width="960" height="600" alt="Chicago Pizza, Thin to Tall: headline beside an illustrated tavern-cut pizza">
+  <div class="meta">
+    <div class="name">Chicago Pizza, Thin to Tall</div>
+    <p class="blurb">Chicago pizza on five rungs, from cracker-thin tavern up to stuffed. A thickness map, not a ranking.</p>
+    <div class="tags"><span>chicago</span><span>explainer</span></div>
+  </div>
+</a></li>
+<li><a class="card h2" href="https://pareto.h14h.com">
+  <div class="bar"><span class="dot"></span>pareto.h14h.com<span class="go">open ↗</span></div>
+  <img class="shot" src="shots/pareto.webp" width="960" height="600" alt="Model Frontier: 'Pick the model that wins your race' with priority controls and a 3D chart" loading="lazy">
+  <div class="meta">
+    <div class="name">Model Frontier</div>
+    <p class="blurb">Pick an AI model on an interactive 3D Pareto frontier of intelligence, cost and time.</p>
+    <div class="tags"><span>ai</span><span>dataviz</span></div>
+  </div>
+</a></li>
+<li><a class="card h3" href="https://goose-egg.h14h.com">
+  <div class="bar"><span class="dot"></span>goose-egg.h14h.com<span class="go">open ↗</span></div>
+  <img class="shot" src="shots/goose-egg.webp" width="960" height="600" alt="Goose Egg: 2026 MLB postseason leaders table" loading="lazy">
+  <div class="meta">
+    <div class="name">Goose Egg</div>
+    <p class="blurb">2026 MLB Goose Egg leaders for the regular season and live postseason, with inning records and CSV export.</p>
+    <div class="tags"><span>baseball</span><span>data</span></div>
+  </div>
+</a></li>
+<li><a class="card h4" href="https://feddup.h14h.com">
+  <div class="bar"><span class="dot"></span>feddup.h14h.com<span class="go">open ↗</span></div>
+  <img class="shot" src="shots/feddup.webp" width="960" height="600" alt="feddup showing a post from r/chicago in a dark, minimal reader" loading="lazy">
+  <div class="meta">
+    <div class="name">feddup</div>
+    <p class="blurb">A clean, mobile-first way to read Reddit anonymously. No tracking, nothing stored.</p>
+    <div class="tags"><span>reader</span><span>privacy</span></div>
+  </div>
+</a></li>
+<li><a class="card h5" href="https://opengraph.h14h.com">
+  <div class="bar"><span class="dot"></span>opengraph.h14h.com<span class="go">open ↗</span></div>
+  <img class="shot" src="shots/opengraph.webp" width="960" height="600" alt="Open Graph Previewer showing the link card for pareto.h14h.com" loading="lazy">
+  <div class="meta">
+    <div class="name">Open Graph Previewer</div>
+    <p class="blurb">Paste a URL to see the title, description and image other apps will show when it's shared.</p>
+    <div class="tags"><span>tool</span><span>web</span></div>
+  </div>
+</a></li>
+</ul>
+</main>
+
+<footer>
+<a href="https://h14h.com">← h14h.com</a> · <a href="https://blog.h14h.com">blog</a> · <a href="https://github.com/h14h">gh</a> · <a href="https://bsky.app/profile/h14h.com">bsky</a> · <a href="https://x.com/h14hdotcom">x</a>
+</footer>
+</div>
+</body>
+</html>

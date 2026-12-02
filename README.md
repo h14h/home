@@ -45,3 +45,15 @@ Write `.gmi` files in `content/`, then:
 - **Hosting**: [fly.io](https://fly.io) (Gemini), [omg.lol](https://omg.lol) (web)
 - **Fonts**: Geist Mono (headings/nav/code), Source Serif 4 (body)
 - **Theme**: gruvbox (dark/light)
+
+## Portfolio
+
+`portfolio/` is a static page served at **[portfolio.h14h.com](https://portfolio.h14h.com)** from the
+Cloudflare Pages project `h14h-portfolio` (DNSimple `portfolio CNAME h14h-portfolio.pages.dev`).
+It is deployed by hand, not by the GitHub Action:
+
+```sh
+npx --yes wrangler pages deploy portfolio --project-name h14h-portfolio --branch main
+```
+
+Screenshots live in `portfolio/shots/` (960×600 WebP).

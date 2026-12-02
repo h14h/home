@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>feddup showcase</title>
+<style>
+  @font-face {
+    font-family: InterVariable;
+    font-weight: 100 900;
+    src: url("InterVariable.woff2") format("woff2");
+  }
+  :root {
+    --bg: #09090b;          /* zinc-950, feddup background */
+    --card: #18181b;        /* zinc-900 */
+    --ring: rgba(255,255,255,.10);
+    --ink: #f4f4f5;         /* zinc-100 */
+    --muted: #a1a1aa;       /* zinc-400 */
+    --orange: #f97316;      /* orange-500, feddup accent */
+    --orange-deep: #c2410c; /* orange-700, feddup button */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body {
+    position: relative;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: InterVariable, Inter, system-ui, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  /* ambient light */
+  .glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(700px 520px at 1080px 360px, rgba(249,115,22,.16), transparent 70%),
+      radial-gradient(520px 420px at 120px 980px, rgba(249,115,22,.10), transparent 70%),
+      radial-gradient(900px 600px at 40% 0%, rgba(255,255,255,.035), transparent 70%);
+  }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(90deg, #000 0%, transparent 45%);
+  }
+
+  /* ---------- copy ---------- */
+  .copy { position: absolute; left: 72px; top: 66px; width: 520px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 650; letter-spacing: -.02em; }
+  .brand .dot { width: 13px; height: 13px; border-radius: 99px; background: var(--orange); box-shadow: 0 0 18px rgba(249,115,22,.7); }
+  h1 {
+    margin-top: 44px;
+    font-size: 76px; line-height: 1.0; font-weight: 720; letter-spacing: -.035em;
+  }
+  h1 em { font-style: normal; color: var(--orange); }
+  .pitch { margin-top: 24px; font-size: 22px; line-height: 1.45; color: #d4d4d8; width: 460px; }
+  .chips { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 38px; padding: 0 16px 0 13px; border-radius: 99px;
+    background: rgba(24,24,27,.9); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+    font-size: 16px; font-weight: 560; color: var(--ink);
+  }
+  .chip svg { width: 17px; height: 17px; fill: var(--orange); }
+  .url {
+    margin-top: 28px; display: inline-flex; align-items: center; gap: 10px;
+    font-size: 20px; font-weight: 600; color: var(--ink); letter-spacing: -.01em;
+  }
+  .url .arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 8px; background: var(--orange-deep);
+  }
+  .url .arrow svg { width: 16px; height: 16px; fill: #fff; }
+
+  /* ---------- browser ---------- */
+  .browser {
+    position: absolute; left: 640px; top: 56px; width: 900px;
+    border-radius: 16px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 40px 90px -20px rgba(0,0,0,.9), 0 0 120px -30px rgba(249,115,22,.35);
+  }
+  .bar {
+    height: 38px; background: #141417; display: flex; align-items: center; padding: 0 14px; gap: 7px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .bar i { width: 11px; height: 11px; border-radius: 99px; background: #3f3f46; }
+  .bar .addr {
+    margin-left: 18px; flex: 1; height: 24px; border-radius: 7px; background: #09090b;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-size: 12.5px; color: var(--muted); max-width: 420px; margin-right: auto;
+  }
+  .bar .addr svg { width: 11px; height: 11px; fill: #71717a; }
+  .bar .addr b { color: var(--ink); font-weight: 500; }
+  .browser img { display: block; width: 900px; height: 562.5px; }
+
+  /* ---------- phone ---------- */
+  .phone {
+    position: absolute; left: 520px; top: 374px; width: 266px; height: 566px;
+    border-radius: 44px; background: #0c0c0e; padding: 9px;
+    box-shadow:
+      inset 0 0 0 1.5px rgba(255,255,255,.16),
+      0 0 0 1px #000,
+      0 50px 80px -24px rgba(0,0,0,.95),
+      -20px 20px 60px -20px rgba(0,0,0,.8);
+  }
+  .phone .screen { position: relative; width: 248px; height: 548px; border-radius: 36px; overflow: hidden; background: #000; }
+  .phone .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .phone .island { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 74px; height: 21px; border-radius: 99px; background: #000; z-index: 2; }
+
+  /* ---------- close-ups ---------- */
+  .shot {
+    position: absolute;
+  }
+  .label {
+    display: flex; align-items: center; gap: 9px; margin-bottom: 11px;
+    font-size: 16.5px; font-weight: 620; letter-spacing: -.005em; color: var(--ink);
+  }
+  .label .n {
+    width: 8px; height: 8px; border-radius: 99px; background: var(--orange);
+  }
+  .frame {
+    border-radius: 14px; overflow: hidden; background: var(--bg);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.13), 0 24px 50px -16px rgba(0,0,0,.9);
+    background-repeat: no-repeat;
+  }
+
+  /* r/ u/ entry */
+  .entry { left: 72px; top: 684px; }
+  .entry .frame {
+    width: 380px; height: 236px;
+    background-image: url("raw/home-entry.png");
+    background-size: 400px auto; background-position: -10px -6px;
+  }
+
+  /* pinned + sort + grid toggle */
+  .pinned { left: 1226px; top: 148px; }
+  .pinned .label {
+    display: inline-flex; padding: 7px 14px 7px 12px; border-radius: 99px;
+    background: rgba(9,9,11,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+    backdrop-filter: blur(8px);
+  }
+  .pinned .frame {
+    width: 350px; height: 188px;
+    background-image: url("raw/desktop-pinned.png");
+    /* source 1760x680 (880x340 css); popover spans css x 24..536, y 52..322 */
+    background-size: 600px auto; background-position: -16px -33px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 30px 60px -12px rgba(0,0,0,.95);
+  }
+
+  /* grid view */
+  .grid { left: 830px; top: 684px; }
+  .grid .frame {
+    width: 336px; height: 236px;
+    background-image: url("raw/desktop-grid.png");
+    background-size: 700px auto; background-position: -8px -2px;
+  }
+
+  /* comments */
+  .comments { left: 1194px; top: 684px; }
+  .comments .frame {
+    width: 346px; height: 236px;
+    background-image: url("raw/phone-comments.png");
+    background-size: 344px auto; background-position: -4px -83px;
+  }
+
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="grain"></div>
+
+  <section class="copy">
+    <div class="brand"><span class="dot"></span>feddup</div>
+    <h1>Browse Reddit<br><em>anonymously.</em></h1>
+    <p class="pitch">A clean, mobile-first viewer<br>for any subreddit or user.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M3.28 2.22a.75.75 0 0 0-1.06 1.06l10.5 10.5a.75.75 0 1 0 1.06-1.06l-1.322-1.323a7.012 7.012 0 0 0 2.16-3.11.87.87 0 0 0 0-.567A7.003 7.003 0 0 0 4.82 3.76l-1.54-1.54Zm3.196 3.195 1.135 1.136A1.502 1.502 0 0 1 9.45 8.389l1.136 1.135a3 3 0 0 0-4.109-4.109Z" clip-rule="evenodd"/><path d="m7.812 10.994 1.816 1.816A7.003 7.003 0 0 1 1.38 8.28a.87.87 0 0 1 0-.566 6.985 6.985 0 0 1 1.113-2.039l2.513 2.513a3 3 0 0 0 2.806 2.806Z"/></svg>Zero tracking</span>
+      <span class="chip"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5 6.5a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V7a.5.5 0 0 0-.5-.5H5Zm3-5a3 3 0 0 0-3 3V5h1.5v-.5a1.5 1.5 0 1 1 3 0V5H11v-.5a3 3 0 0 0-3-3Z" clip-rule="evenodd"/><path d="M3 7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>No stored data</span>
+    </div>
+    <div class="url"><span class="arrow"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd"/></svg></span>feddup.h14h.com</div>
+  </section>
+
+  <div class="browser">
+    <div class="bar"><i></i><i></i><i></i>
+      <div class="addr"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V7A1.5 1.5 0 0 0 3 8.5v5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 11.5 7V4.5A3.5 3.5 0 0 0 8 1Zm2 6V4.5a2 2 0 1 0-4 0V7h4Z" clip-rule="evenodd"/></svg><b>feddup.h14h.com</b>/r/LandscapePhotography</div>
+    </div>
+    <img src="raw/desktop-feed.png" alt="">
+  </div>
+
+  <div class="shot pinned">
+    <div class="label"><span class="n"></span>Pinned posts</div>
+    <div class="frame"></div>
+  </div>
+
+  <div class="shot grid">
+    <div class="label"><span class="n"></span>Gallery grid view</div>
+    <div class="frame"></div>
+  </div>
+
+  <div class="shot comments">
+    <div class="label"><span class="n"></span>Threaded comments</div>
+    <div class="frame"></div>
+  </div>
+
+  <div class="shot entry">
+    <div class="label"><span class="n"></span>Open any r/ or u/</div>
+    <div class="frame"></div>
+  </div>
+
+  <div class="phone"><div class="screen"><img src="raw/phone-feed.png" alt=""></div></div>
+</body>
+</html>

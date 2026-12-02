@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Showcase: pizza.h14h.com</title>
+<!-- Rendered at exactly 1600x1000 by render.cjs. Images in ./raw are live captures from capture.cjs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..700&display=swap">
+<style>
+:root{
+  --ink:#1b1411; --ink-2:#241a15; --ink-3:#3a2a21; --line:#4a382c;
+  --cream:#f3e7d3; --cream-dim:#cbbba3; --butter:#f2c14e; --crust:#d39a52; --cracker:#e0aa62;
+  --tomato:#c8371f; --tomato-hi:#ff7a5c; --lake-dash:#7fbccb;
+  --display:"Fraunces", Georgia, serif;
+  --sans:"Noto Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono:ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --shadow:0 30px 60px -12px rgba(0,0,0,.7), 0 12px 24px -8px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1600px;height:1000px;overflow:hidden}
+body{position:relative;color:var(--cream);font-family:var(--sans);
+  background:
+    radial-gradient(60% 55% at 78% 8%, rgba(242,193,78,.16), transparent 65%),
+    radial-gradient(45% 45% at 10% 100%, rgba(200,55,31,.12), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 7px, rgba(0,0,0,.09) 7px 9px, transparent 9px 23px),
+    var(--ink)}
+
+/* ---- copy ---- */
+.copy{position:absolute;left:84px;top:78px;width:520px}
+.kicker{margin:0 0 20px;font:700 17px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--butter)}
+h1{margin:0;font-family:var(--display);font-weight:600;line-height:.95;letter-spacing:-.01em}
+.a{display:block;font-size:62px}
+.b,.c{display:block;font-size:134px}
+.b{margin-top:-12px}
+.c{margin-top:52px}
+.to{font-weight:400;font-style:italic;color:var(--cream-dim)}
+.squash{display:inline-block;transform:scaleY(.5);transform-origin:50% 80%;font-weight:300;color:var(--cracker)}
+.stretch{display:inline-block;transform:scaleY(1.55);transform-origin:50% 100%;font-weight:900;color:var(--tomato-hi)}
+.pitch{margin:34px 0 0;font-size:25px;line-height:1.4;max-width:470px;text-wrap:balance;color:var(--cream)}
+.url{display:inline-block;margin-top:22px;font:700 22px/1 var(--mono);letter-spacing:.06em;color:var(--butter);
+  padding-bottom:6px;border-bottom:3px solid var(--butter)}
+
+/* ---- device frames ---- */
+.browser{position:absolute;left:668px;top:62px;width:860px;border-radius:12px;overflow:hidden;background:#120d0b;
+  box-shadow:var(--shadow), 0 0 0 1px rgba(243,231,211,.12)}
+.bar{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;background:#2a1f19;border-bottom:1px solid rgba(0,0,0,.5)}
+.dot{width:11px;height:11px;border-radius:50%;background:#4a382c}
+.addr{margin-left:14px;flex:1;height:20px;border-radius:5px;background:#1b1411;display:flex;align-items:center;padding-left:10px;
+  font:500 12px/1 var(--mono);color:var(--cream-dim);letter-spacing:.03em}
+.browser img{display:block;width:860px;height:537.5px}
+
+.phone{position:absolute;left:1318px;top:372px;width:236px;padding:8px;border-radius:38px;background:#0d0907;
+  box-shadow:var(--shadow), inset 0 0 0 1.5px rgba(243,231,211,.18);transform:rotate(3deg)}
+.phone img{display:block;width:220px;height:476px;border-radius:30px}
+.phone::before{content:"";position:absolute;top:16px;left:50%;width:64px;height:18px;margin-left:-32px;border-radius:10px;background:#0d0907;z-index:1}
+
+/* ---- close-ups ---- */
+.card{position:absolute;border-radius:10px;overflow:visible}
+.card .shot{display:block;border-radius:10px;box-shadow:var(--shadow), 0 0 0 1px rgba(243,231,211,.12);overflow:hidden}
+.card .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.label{position:absolute;top:-17px;left:18px;z-index:2;padding:8px 12px 7px;border-radius:4px;background:var(--butter);color:var(--ink);
+  font:800 14px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 6px 14px -4px rgba(0,0,0,.6)}
+.label.cream{background:var(--cream)}
+
+.scrub{left:84px;top:672px;width:530px}
+.scrub .shot{height:200px}
+
+.slips{left:640px;top:668px;width:610px;transform:rotate(-1.2deg)}
+.slips .shot{height:236px}
+
+.ladder-tag{position:absolute;left:690px;top:112px}
+</style>
+</head>
+<body>
+  <div class="copy">
+    <p class="kicker">A thickness map</p>
+    <h1>
+      <span class="a">Chicago pizza,</span>
+      <span class="b"><span class="squash">thin</span> <span class="to">to</span></span>
+      <span class="c"><span class="stretch">tall.</span></span>
+    </h1>
+    <p class="pitch">Chicago pizza on five rungs, from cracker-thin tavern up to stuffed.</p>
+    <span class="url">pizza.h14h.com</span>
+  </div>
+
+  <div class="browser">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="addr">pizza.h14h.com/#deep-dish</span></div>
+    <img src="raw/desktop-deep-dish.png" alt="">
+  </div>
+  <span class="label ladder-tag" style="top:214px;left:1140px">Five rungs, each in cross-section</span>
+
+  <div class="phone"><img src="raw/phone-hero.png" alt=""></div>
+
+  <div class="card scrub">
+    <span class="label" style="left:auto;right:18px">Scrub from cracker to cheese bomb</span>
+    <div class="shot"><img src="raw/scrubber-stuffed.png" alt=""></div>
+  </div>
+
+  <div class="card slips">
+    <span class="label cream">Describe your pie, get the rung</span>
+    <div class="shot"><img src="raw/order-slips.png" alt=""></div>
+  </div>
+</body>
+</html>

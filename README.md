@@ -53,7 +53,10 @@ Cloudflare Pages project `h14h-portfolio` (DNSimple `portfolio CNAME h14h-portfo
 It is deployed by hand, not by the GitHub Action:
 
 ```sh
-npx --yes wrangler pages deploy portfolio --project-name h14h-portfolio --branch main
+portfolio/deploy.sh   # stages index.html, _headers, og.png and shots/ only
 ```
 
-Screenshots live in `portfolio/shots/` (960×600 WebP).
+Each card image in `portfolio/shots/<subdomain>.webp` (1600×1000) is a showcase
+composition built from live captures. Sources and a `render.sh` per site live in
+`portfolio/showcase/<subdomain>/` (raw captures are gitignored; re-run with
+capture enabled to rebuild). `portfolio/showcase/BRIEF.md` describes the style.

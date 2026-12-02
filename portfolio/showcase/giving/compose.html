@@ -53,9 +53,9 @@
       .logo::before, .logo::after { content: ''; position: absolute; background: var(--brass-200); }
       .logo::before { top: 0; bottom: 0; left: 50%; width: 11px; transform: translateX(-50%); }
       .logo::after { left: 0; right: 0; top: 50%; height: 11px; transform: translateY(-50%); }
-      .kicker { margin-top: 58px; font-family: var(--display); font-style: italic; font-size: 27px; color: var(--berry-800); }
-      h1 { margin: 10px 0 0; font-family: var(--display); font-weight: 500; font-size: 86px; line-height: 0.98; letter-spacing: -0.035em; }
-      .pitch { margin: 26px 0 0; width: 460px; font-size: 22px; line-height: 1.5; color: var(--snow-600); }
+      .kicker { margin-top: 48px; font-family: var(--display); font-style: italic; font-size: 27px; color: var(--berry-800); }
+      h1 { margin: 10px 0 0; font-family: var(--display); font-weight: 500; font-size: 80px; line-height: 0.98; letter-spacing: -0.035em; }
+      .pitch { margin: 24px 0 0; width: 470px; font-size: 21px; line-height: 1.5; color: var(--snow-600); }
       .url {
         display: inline-flex; align-items: center; gap: 12px; margin-top: 30px;
         padding: 12px 22px 12px 16px; border-radius: 12px;
@@ -115,13 +115,24 @@
       .label.light { background: var(--morning); color: var(--snow-950); box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.5); }
       .label.light::before { background: var(--berry-800); }
 
-      .host { left: 870px; top: 604px; width: 300px; }
-      .host .crop { height: 312px; }
-      .elf { left: 1206px; top: 680px; width: 340px; padding: 14px 14px 10px; }
-      .elf .crop { height: 196px; }
-      .elf img { margin-top: -78px; }
-      .claim { left: 80px; top: 756px; width: 300px; padding: 4px 4px 0; }
-      .claim .crop { height: 166px; }
+      .host { left: 904px; top: 612px; width: 400px; }
+      .host .crop { height: 318px; }
+      .host img { width: 430px; margin: -123px 0 0 -15px; }
+      .elf { left: 1132px; top: 302px; width: 436px; padding: 12px 12px 8px; }
+      .elf .crop { height: 244px; }
+      .elf img { margin-top: -93px; }
+      .claim { left: 80px; top: 708px; width: 340px; }
+      .claim .crop { height: 220px; }
+      .claim img { width: 348px; margin: -4px 0 0 -4px; }
+      .tag {
+        position: absolute; left: 1318px; top: 716px; z-index: 3; width: 244px; padding: 22px 20px 20px 22px;
+        border-radius: 10px 26px 26px 10px; background: var(--morning); transform: rotate(-4deg);
+        box-shadow: 0 24px 40px -18px rgb(0 0 0 / 0.6);
+      }
+      .tag::before { content: ''; position: absolute; left: 12px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--pine-900); box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.15); }
+      .tag p { margin: 0 0 0 16px; }
+      .tag .t1 { font-family: var(--display); font-style: italic; font-size: 19px; color: var(--berry-800); }
+      .tag .t2 { margin-top: 6px; font-size: 15px; line-height: 1.35; font-weight: 600; color: var(--snow-950); }
 
       .foot { position: absolute; left: 80px; bottom: 34px; font-size: 15px; color: var(--snow-500); }
     </style>
@@ -151,13 +162,14 @@
     <div class="label" style="left: 594px; top: 334px">Unwrap your match</div>
     <div class="phone"><div class="screen"><img src="raw/phone-reveal-dark.png" alt="" /><div class="island"></div></div></div>
 
-    <div class="label light" style="left: 886px; top: 560px">Host controls &amp; live draw</div>
+    <div class="label light" style="left: 920px; top: 568px">Host controls &amp; private links</div>
     <div class="card host"><div class="crop"><img src="raw/host-panel.png" alt="" /></div></div>
 
-    <div class="label light" style="left: 1222px; top: 636px">Anonymous Elf Mail</div>
+    <div class="label" style="left: 1164px; top: 264px">Anonymous Elf Mail</div>
     <div class="card elf"><div class="crop"><img src="raw/elf-mail.png" alt="" /></div></div>
 
-    <div class="label" style="left: 80px; top: 712px">Pick your name, set a PIN</div>
+    <div class="label" style="left: 80px; top: 668px">Pick your name, set a PIN</div>
+    <div class="tag"><p class="t1">Good to know</p><p class="t2">Light and dark themes.</p><p class="t2">Auto-deletes 30 days after the exchange date.</p></div>
     <div class="card claim"><div class="crop"><img src="raw/claim-pin.png" alt="" /></div></div>
 
     <script>

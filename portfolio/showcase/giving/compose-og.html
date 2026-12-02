@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Secret Santa OG image</title>
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=block"
+    />
+    <style>
+      /* 1200x630 re-flow of compose.html. Palette and type from giving.h14h.com (src/styles.css) */
+      :root {
+        --morning: oklch(0.989 0.0065 86);
+        --snow-950: oklch(0.158 0.008 58);
+        --snow-600: oklch(0.445 0.012 62);
+        --pine-900: oklch(0.36 0.072 150);
+        --berry-800: oklch(0.442 0.16 20);
+        --brass-200: oklch(0.92 0.082 86);
+        --night-950: oklch(0.172 0.044 258);
+        --display: Newsreader, Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--morning);
+        color: var(--snow-950);
+        font-family: InterVariable, Inter, sans-serif;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; }
+
+      .hairline { position: absolute; inset: 0 0 auto 0; height: 6px; display: flex; z-index: 20; }
+      .hairline i { flex: 1; background: var(--pine-900); }
+      .hairline i:nth-child(2) { background: var(--berry-800); }
+
+      .copy { position: absolute; top: 54px; left: 60px; width: 460px; }
+      .brand { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; }
+      .logo, .url .dot { position: relative; overflow: hidden; background: var(--berry-800); }
+      .logo { width: 46px; height: 46px; border-radius: 11px; }
+      .logo::before, .logo::after, .url .dot::before, .url .dot::after { content: ''; position: absolute; background: var(--brass-200); }
+      .logo::before { top: 0; bottom: 0; left: 50%; width: 10px; transform: translateX(-50%); }
+      .logo::after { left: 0; right: 0; top: 50%; height: 10px; transform: translateY(-50%); }
+      .kicker { margin-top: 38px; font-family: var(--display); font-style: italic; font-size: 26px; color: var(--berry-800); }
+      h1 { margin: 6px 0 0; font-family: var(--display); font-weight: 500; font-size: 72px; line-height: 0.98; letter-spacing: -0.035em; }
+      .url {
+        display: inline-flex; align-items: center; gap: 12px; margin-top: 34px;
+        padding: 12px 22px 12px 16px; border-radius: 12px;
+        background: var(--pine-900); color: white; font-size: 29px; font-weight: 600; letter-spacing: -0.01em;
+        box-shadow: 0 10px 24px -12px rgb(20 50 30 / 0.6);
+      }
+      .url .dot { width: 24px; height: 24px; border-radius: 6px; }
+      .url .dot::before { top: 0; bottom: 0; left: 50%; width: 6px; transform: translateX(-50%); }
+      .url .dot::after { left: 0; right: 0; top: 50%; height: 6px; transform: translateY(-50%); }
+
+      .wrap {
+        position: absolute; left: 520px; top: 32px; width: 720px; height: 566px;
+        border-radius: 32px 0 0 32px; overflow: hidden;
+        background: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.045) 0 2px, transparent 2px 24px), var(--pine-900);
+      }
+      .ribbon-v { position: absolute; top: 0; bottom: 0; left: 470px; width: 34px; background: var(--brass-200); opacity: 0.92; }
+      .ribbon-h { position: absolute; left: 0; right: 0; top: 400px; height: 34px; background: var(--brass-200); opacity: 0.92; }
+      .flake { position: absolute; border-radius: 50%; background: rgb(255 255 255 / 0.55); }
+
+      .browser {
+        position: absolute; left: 626px; top: 64px; width: 544px; z-index: 2;
+        border-radius: 12px; overflow: hidden; background: var(--morning);
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18), 0 34px 60px -22px rgb(0 0 0 / 0.55), 0 10px 20px -10px rgb(0 0 0 / 0.35);
+      }
+      .bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; background: #efeae1; border-bottom: 1px solid rgb(0 0 0 / 0.08); }
+      .bar i { width: 9px; height: 9px; border-radius: 50%; background: #d7d0c4; }
+      .bar .addr { margin-left: 14px; flex: 1; max-width: 250px; height: 19px; display: flex; align-items: center; padding: 0 10px; border-radius: 6px; background: white; font-size: 11px; color: var(--snow-600); }
+      .bar .addr b { color: var(--snow-950); font-weight: 500; }
+      .browser img { width: 544px; }
+
+      .phone {
+        position: absolute; left: 468px; top: 292px; z-index: 4; padding: 7px;
+        border-radius: 40px; background: #0b0d12;
+        box-shadow: 0 0 0 1.5px #3a3d46, 0 40px 70px -24px rgb(0 0 0 / 0.65);
+      }
+      .phone .screen { position: relative; width: 214px; height: 463px; overflow: hidden; border-radius: 33px; background: var(--night-950); }
+      .phone .screen img { width: 214px; }
+      .phone .island { position: absolute; top: 8px; left: 50%; width: 64px; height: 18px; border-radius: 10px; background: #000; transform: translateX(-50%); }
+
+      .card { position: absolute; z-index: 3; border-radius: 14px; overflow: hidden; background: white; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 26px 44px -20px rgb(0 0 0 / 0.55); }
+      .card .crop { overflow: hidden; }
+      .card img { width: 100%; }
+      .elf { left: 812px; top: 404px; width: 360px; padding: 10px 10px 6px; }
+      .elf .crop { height: 166px; }
+      .elf img { margin-top: -77px; }
+
+      .label {
+        position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 8px;
+        padding: 8px 15px 8px 12px; border-radius: 999px;
+        background: var(--berry-800); color: white; font-size: 18px; font-weight: 600; white-space: nowrap;
+        box-shadow: 0 8px 18px -8px rgb(60 0 10 / 0.6);
+      }
+      .label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--brass-200); }
+    </style>
+  </head>
+  <body>
+    <div class="hairline"><i></i><i></i><i></i></div>
+
+    <div class="copy">
+      <div class="brand"><div class="logo"></div>Secret Santa</div>
+      <div class="kicker">Free, private, no accounts</div>
+      <h1>Draw names for your gift exchange</h1>
+      <div class="url"><span class="dot"></span>giving.h14h.com</div>
+    </div>
+
+    <div class="wrap">
+      <div class="ribbon-v"></div>
+      <div class="ribbon-h"></div>
+      <div id="flakes"></div>
+    </div>
+
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><div class="addr"><b>giving.h14h.com</b>/r/••••••••••••</div></div>
+      <img src="raw/desktop-wrapped.png" alt="" />
+    </div>
+
+    <div class="label" style="left: 478px; top: 248px">Unwrap your match</div>
+    <div class="phone"><div class="screen"><img src="raw/phone-reveal-dark.png" alt="" /><div class="island"></div></div></div>
+
+    <div class="label" style="left: 828px; top: 364px">Anonymous Elf Mail</div>
+    <div class="card elf"><div class="crop"><img src="raw/elf-mail.png" alt="" /></div></div>
+
+    <script>
+      const host = document.getElementById('flakes');
+      let seed = 11;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      for (let i = 0; i < 30; i++) {
+        const f = document.createElement('i');
+        const s = 2 + rnd() * 4;
+        f.className = 'flake';
+        f.style.cssText = `left:${rnd() * 720}px;top:${rnd() * 566}px;width:${s}px;height:${s}px;opacity:${0.35 + rnd() * 0.5}`;
+        host.appendChild(f);
+      }
+    </script>
+  </body>
+</html>

@@ -3,7 +3,8 @@
 const path = require("path");
 const { chromium } = require("/home/h14h/code/chicago-results/node_modules/playwright-core");
 
-const URL = "https://pareto.h14h.com/";
+// SITE_URL lets a release-candidate build be captured before it goes live.
+const URL = process.env.SITE_URL || "https://pareto.h14h.com/";
 const RAW = path.join(__dirname, "raw");
 const GL_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
 
@@ -50,7 +51,7 @@ async function union(page, selectors, pad = 0) {
   const d = await open(browser, { width: 1440, height: 900 });
   await d.getByRole("button", { name: "Best brains" }).click();
   await d.waitForTimeout(800);
-  await orbit(d, -150, 10);
+  await orbit(d, -80, 20);
   await d.evaluate(() => {
     const top = document.querySelector(".dashboard").getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: top - 28, behavior: 'instant' });
@@ -62,6 +63,12 @@ async function union(page, selectors, pad = 0) {
   await d.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await d.waitForTimeout(600);
   await d.screenshot({ path: path.join(RAW, "stats.png"), clip: await union(d, [".hero-stats"], 2) });
+  // Real counts and labels from the page, filled into the compositions.
+  const facts = await d.evaluate(() => {
+    const values = [...document.querySelectorAll(".hero-stats .metric-value")].map((e) => e.textContent.trim());
+    return { models: values[0], frontier: values[1], index: document.querySelector(".data-badge").textContent.trim() };
+  });
+  require("fs").writeFileSync(path.join(RAW, "facts.json"), JSON.stringify(facts, null, 2) + "\n");
   await d.locator(".picker-panel").scrollIntoViewIfNeeded();
   await d.evaluate(() => window.scrollBy({ top: -20, behavior: 'instant' }));
   await d.waitForTimeout(400);

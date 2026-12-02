@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open Graph Previewer social card</title>
+<!-- 1200x630 layout variant of compose.html for og:image / twitter:image.
+     Fewer, larger elements so it reads at ~500px wide in chat and social apps. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  :root {
+    --teal-700: #0f766e;
+    --teal-300: #5eead4;
+    --zinc-950: #09090b;
+    --zinc-600: #52525b;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #fff;
+    color: var(--zinc-950);
+    font-family: Inter, system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; font-feature-settings: normal; }
+
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(9,9,11,.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(9,9,11,.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse 90% 85% at 25% 0%, #000 25%, transparent 100%);
+  }
+  .glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 70% at 15% 0%, rgba(45,212,191,.25), transparent 100%),
+      radial-gradient(ellipse 50% 60% at 100% 100%, rgba(45,212,191,.16), transparent 100%);
+  }
+
+  .copy { position: absolute; left: 60px; top: 56px; width: 450px; }
+  .brand { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 600; letter-spacing: -.015em; }
+  .brand svg { width: 48px; height: 48px; flex-shrink: 0; }
+  h1 { margin-top: 56px; font-size: 76px; line-height: 1; font-weight: 600; letter-spacing: -.04em; }
+  .pitch { margin-top: 22px; font-size: 26px; line-height: 1.35; color: var(--zinc-600); max-width: 410px; }
+  .url {
+    position: absolute; left: 60px; bottom: 56px;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 12px 24px 12px 18px; border-radius: 999px;
+    background: var(--teal-700); color: #fff; font-size: 27px; font-weight: 600;
+    box-shadow: 0 10px 24px -10px rgba(15,118,110,.6);
+  }
+  .url i { width: 11px; height: 11px; border-radius: 99px; background: var(--teal-300); display: block; }
+
+  .shadow { box-shadow: 0 1px 2px rgba(9,9,11,.06), 0 28px 56px -18px rgba(9,9,11,.3), 0 12px 24px -12px rgba(9,9,11,.12); }
+
+  /* Browser, cropped to the page's content column so the card stays large. */
+  .browser {
+    position: absolute; left: 650px; top: 44px; width: 510px;
+    border-radius: 14px; overflow: hidden; background: #fff;
+    outline: 1px solid rgba(9,9,11,.1);
+  }
+  .chrome { height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: #f4f4f5; border-bottom: 1px solid rgba(9,9,11,.08); }
+  .dots { display: flex; gap: 6px; }
+  .dots b { width: 10px; height: 10px; border-radius: 99px; background: #d4d4d8; display: block; }
+  .bar {
+    flex: 1; height: 24px; border-radius: 7px; background: #fff; outline: 1px solid rgba(9,9,11,.08);
+    display: flex; align-items: center; padding: 0 10px; font-size: 13px; color: var(--zinc-600); white-space: nowrap; overflow: hidden;
+  }
+  .bar strong { color: var(--zinc-950); font-weight: 500; }
+  .bar em { font-style: normal; color: var(--teal-700); font-weight: 600; }
+  /* Show the link-preview card: CSS x 278..1002 of the 1280-wide capture, from the "Link preview" heading down. */
+  .viewport { height: 520px; overflow: hidden; position: relative; }
+  .viewport img { position: absolute; left: -181px; top: -106px; width: 873px; display: block; }
+
+  .phone {
+    position: absolute; left: 488px; top: 300px; width: 176px;
+    padding: 7px; border-radius: 34px; background: #18181b;
+    transform: rotate(-4deg);
+  }
+  .phone .screen { border-radius: 28px; overflow: hidden; background: #fff; height: 380px; position: relative; }
+  .phone .screen img { width: 100%; display: block; }
+  .phone .island { position: absolute; top: 7px; left: 50%; width: 58px; height: 17px; margin-left: -29px; border-radius: 99px; background: #18181b; z-index: 2; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="grid"></div>
+
+  <div class="copy">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#0f766e"/>
+        <rect x="6" y="7" width="20" height="18" rx="3" fill="#fff"/>
+        <path d="M9 7h14a3 3 0 0 1 3 3v6.5H6V10a3 3 0 0 1 3-3Z" fill="#5eead4"/>
+        <rect x="9" y="18.75" width="11" height="2" rx="1" fill="#0f766e"/>
+        <rect x="9" y="21.75" width="7" height="1.5" rx=".75" fill="#0f766e" fill-opacity=".45"/>
+      </svg>
+      Open Graph Previewer
+    </div>
+    <h1>Check how a link will look</h1>
+    <p class="pitch">See the card, the missing tags, and every tag on the page.</p>
+  </div>
+  <div class="url"><i></i>opengraph.h14h.com</div>
+
+  <div class="browser shadow">
+    <div class="chrome">
+      <div class="dots"><b></b><b></b><b></b></div>
+      <div class="bar"><strong>opengraph.h14h.com</strong>/<em>?url=pizza.h14h.com</em></div>
+    </div>
+    <div class="viewport"><img src="raw/desktop-pizza.png" alt=""></div>
+  </div>
+
+  <div class="phone shadow">
+    <div class="screen"><div class="island"></div><img src="raw/phone-pareto.png" alt=""></div>
+  </div>
+</body>
+</html>

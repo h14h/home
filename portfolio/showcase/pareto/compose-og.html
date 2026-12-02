@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- 1200x630 link-preview layout of compose.html: same captures and
+         visual language, re-flowed so the headline, URL and chart stay
+         legible when the card is shown ~500px wide. -->
+    <title>Model Frontier social card</title>
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=block"
+    />
+    <style>
+      :root {
+        --paper: #f2eee5;
+        --panel: #fbf8f1;
+        --ink: #171916;
+        --red: #e8422f;
+        --red-dark: #b9281b;
+        --mono: ui-monospace, 'DejaVu Sans Mono', monospace;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        color: var(--ink);
+        background-color: var(--paper);
+        background-image: radial-gradient(circle at 1px 1px, rgba(185, 176, 160, 0.55) 1px, transparent 1.4px);
+        background-size: 24px 24px;
+        font-family: InterVariable, Inter, sans-serif;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01', 'ss03';
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; }
+
+      .copy { position: absolute; top: 48px; left: 56px; width: 430px; }
+      .brand { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; }
+      .brand img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); }
+      h1 {
+        margin: 40px 0 0;
+        font-family: Newsreader, Georgia, serif;
+        font-size: 68px;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+        line-height: 0.98;
+        white-space: nowrap;
+      }
+      h1 em { color: var(--red); letter-spacing: -0.02em; }
+      .facts {
+        margin-top: 26px;
+        color: var(--red-dark);
+        font-family: var(--mono);
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .url {
+        position: absolute;
+        bottom: 44px;
+        left: 56px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px 10px 16px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: var(--panel);
+        box-shadow: 3px 3px 0 var(--ink);
+        font-size: 26px;
+        font-weight: 600;
+      }
+      .url i { width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
+
+      /* Browser cropped to the 3D chart: the focal point */
+      .browser {
+        position: absolute;
+        top: 40px;
+        left: 500px;
+        width: 640px;
+        height: 470px;
+        overflow: hidden;
+        border: 2px solid var(--ink);
+        border-radius: 16px;
+        background: var(--paper);
+        box-shadow: 9px 9px 0 var(--ink), 0 30px 60px -24px rgba(23, 25, 22, 0.45);
+      }
+      .chrome { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-bottom: 2px solid var(--ink); background: #e7e1d5; }
+      .chrome b { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--panel); }
+      .chrome b:first-child { background: var(--red); }
+      .chrome span { margin-left: 14px; padding: 3px 14px; border-radius: 7px; color: #45463f; background: var(--panel); font-size: 13px; font-weight: 500; }
+      /* desktop-dashboard.png is 1440x900 CSS px; show its chart column */
+      .browser .shot { position: relative; height: 434px; overflow: hidden; }
+      .browser .shot img { position: absolute; top: -12px; left: -254px; width: 916px; }
+
+
+      .card {
+        overflow: hidden;
+        border: 2px solid var(--ink);
+        border-radius: 16px;
+        box-shadow: 6px 6px 0 var(--ink), 0 24px 50px -20px rgba(23, 25, 22, 0.5);
+      }
+      .match { position: absolute; top: 400px; left: 520px; width: 300px; transform: rotate(-1.5deg); }
+      .match img { width: 296px; }
+
+      .phone {
+        position: absolute;
+        top: 232px;
+        left: 966px;
+        width: 196px;
+        padding: 8px;
+        border-radius: 34px;
+        background: #1c1e1b;
+        box-shadow: 0 0 0 2px #3a3d38 inset, 7px 7px 0 rgba(23, 25, 22, 0.9), 0 30px 60px -20px rgba(23, 25, 22, 0.55);
+        transform: rotate(3deg);
+      }
+      .phone .screen { position: relative; height: 380px; overflow: hidden; padding-top: 28px; border-radius: 27px; background: var(--paper); }
+      .phone .screen img { width: 180px; }
+      .phone .island { position: absolute; top: 7px; left: 50%; width: 58px; height: 17px; border-radius: 10px; background: #1c1e1b; transform: translateX(-50%); }
+    </style>
+  </head>
+  <body>
+    <div class="copy">
+      <div class="brand"><img src="raw/favicon.svg" alt="" />Model Frontier</div>
+      <h1>Pick the model<br />that wins<br /><em>your</em> race.</h1>
+      <div class="facts"><span data-fact="models"></span> AI models · 3D Pareto chart</div>
+    </div>
+    <div class="url"><i></i>pareto.h14h.com</div>
+
+    <div class="browser">
+      <div class="chrome"><b></b><b></b><b></b><span>pareto.h14h.com</span></div>
+      <div class="shot"><img src="raw/desktop-dashboard.png" alt="" /></div>
+    </div>
+
+    <div class="match card"><img src="raw/best-match.png" alt="" /></div>
+
+    <div class="phone">
+      <div class="screen"><img src="raw/phone-directory.png" alt="" /><div class="island"></div></div>
+    </div>
+  </body>
+</html>

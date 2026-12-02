@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Secret Santa showcase</title>
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=block"
+    />
+    <style>
+      /* Palette and type from giving.h14h.com (src/styles.css) */
+      :root {
+        --morning: oklch(0.989 0.0065 86);
+        --snow-950: oklch(0.158 0.008 58);
+        --snow-600: oklch(0.445 0.012 62);
+        --snow-500: oklch(0.53 0.012 66);
+        --pine-800: oklch(0.42 0.088 150);
+        --pine-900: oklch(0.36 0.072 150);
+        --pine-950: oklch(0.252 0.05 152);
+        --berry-800: oklch(0.442 0.16 20);
+        --berry-900: oklch(0.392 0.136 18);
+        --brass-200: oklch(0.92 0.082 86);
+        --brass-300: oklch(0.872 0.112 83);
+        --night-950: oklch(0.172 0.044 258);
+        --display: Newsreader, Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        position: relative;
+        width: 1600px;
+        height: 1000px;
+        overflow: hidden;
+        background: var(--morning);
+        color: var(--snow-950);
+        font-family: InterVariable, Inter, sans-serif;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; }
+      .abs { position: absolute; }
+
+      /* The site's top hairline: wrapping-paper ribbon by day */
+      .hairline { position: absolute; inset: 0 0 auto 0; height: 6px; display: flex; z-index: 20; }
+      .hairline i { flex: 1; background: var(--pine-900); }
+      .hairline i:nth-child(2) { background: var(--berry-800); }
+
+      /* Copy */
+      .copy { position: absolute; top: 74px; left: 80px; width: 520px; }
+      .brand { display: flex; align-items: center; gap: 16px; font-family: var(--display); font-size: 31px; font-weight: 500; letter-spacing: -0.02em; }
+      .logo { position: relative; width: 50px; height: 50px; border-radius: 12px; overflow: hidden; background: var(--berry-800); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1); }
+      .logo::before, .logo::after { content: ''; position: absolute; background: var(--brass-200); }
+      .logo::before { top: 0; bottom: 0; left: 50%; width: 11px; transform: translateX(-50%); }
+      .logo::after { left: 0; right: 0; top: 50%; height: 11px; transform: translateY(-50%); }
+      .kicker { margin-top: 58px; font-family: var(--display); font-style: italic; font-size: 27px; color: var(--berry-800); }
+      h1 { margin: 10px 0 0; font-family: var(--display); font-weight: 500; font-size: 86px; line-height: 0.98; letter-spacing: -0.035em; }
+      .pitch { margin: 26px 0 0; width: 460px; font-size: 22px; line-height: 1.5; color: var(--snow-600); }
+      .url {
+        display: inline-flex; align-items: center; gap: 12px; margin-top: 30px;
+        padding: 12px 22px 12px 16px; border-radius: 12px;
+        background: var(--pine-900); color: white; font-size: 23px; font-weight: 600; letter-spacing: -0.01em;
+        box-shadow: 0 10px 24px -12px rgb(20 50 30 / 0.6);
+      }
+      .url .dot { width: 22px; height: 22px; border-radius: 6px; position: relative; overflow: hidden; background: var(--berry-800); }
+      .url .dot::before, .url .dot::after { content: ''; position: absolute; background: var(--brass-200); }
+      .url .dot::before { top: 0; bottom: 0; left: 50%; width: 5px; transform: translateX(-50%); }
+      .url .dot::after { left: 0; right: 0; top: 50%; height: 5px; transform: translateY(-50%); }
+
+      /* Pine wrapping paper with a brass ribbon */
+      .wrap {
+        position: absolute; left: 640px; top: 40px; width: 1000px; height: 920px;
+        border-radius: 36px 0 0 36px; overflow: hidden;
+        background:
+          repeating-linear-gradient(135deg, rgb(255 255 255 / 0.045) 0 2px, transparent 2px 26px),
+          var(--pine-900);
+      }
+      .ribbon-v { position: absolute; top: 0; bottom: 0; left: 640px; width: 40px; background: var(--brass-200); opacity: 0.92; }
+      .ribbon-h { position: absolute; left: 0; right: 0; top: 610px; height: 40px; background: var(--brass-200); opacity: 0.92; }
+      .flake { position: absolute; border-radius: 50%; background: rgb(255 255 255 / 0.55); }
+
+      /* Desktop browser */
+      .browser {
+        position: absolute; left: 692px; top: 84px; width: 860px; z-index: 2;
+        border-radius: 14px; overflow: hidden; background: var(--morning);
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18), 0 40px 70px -24px rgb(0 0 0 / 0.55), 0 12px 24px -12px rgb(0 0 0 / 0.35);
+      }
+      .bar { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: #efeae1; border-bottom: 1px solid rgb(0 0 0 / 0.08); }
+      .bar i { width: 11px; height: 11px; border-radius: 50%; background: #d7d0c4; }
+      .bar .addr { margin-left: 18px; flex: 1; max-width: 360px; height: 24px; display: flex; align-items: center; padding: 0 12px; border-radius: 7px; background: white; font-size: 13px; color: var(--snow-600); }
+      .bar .addr b { color: var(--snow-950); font-weight: 500; }
+      .browser img { width: 860px; }
+
+      /* Phone, dark theme */
+      .phone {
+        position: absolute; left: 556px; top: 380px; z-index: 4; padding: 8px;
+        border-radius: 46px; background: #0b0d12;
+        box-shadow: 0 0 0 1.5px #3a3d46, 0 50px 80px -28px rgb(0 0 0 / 0.65), 0 14px 30px -14px rgb(0 0 0 / 0.5);
+      }
+      .phone .screen { position: relative; width: 264px; height: 571px; overflow: hidden; border-radius: 38px; background: var(--night-950); }
+      .phone .screen img { width: 264px; }
+      .phone .island { position: absolute; top: 9px; left: 50%; width: 78px; height: 22px; border-radius: 12px; background: #000; transform: translateX(-50%); }
+
+      /* Close-ups */
+      .card { position: absolute; z-index: 3; border-radius: 16px; overflow: hidden; background: white; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 30px 50px -22px rgb(0 0 0 / 0.55), 0 8px 18px -10px rgb(0 0 0 / 0.3); }
+      .card .crop { overflow: hidden; }
+      .card img { width: 100%; }
+      .label {
+        position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 9px;
+        padding: 8px 15px 8px 12px; border-radius: 999px;
+        background: var(--berry-800); color: white; font-size: 17px; font-weight: 600; letter-spacing: -0.005em; white-space: nowrap;
+        box-shadow: 0 8px 18px -8px rgb(60 0 10 / 0.6);
+      }
+      .label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--brass-200); }
+      .label.light { background: var(--morning); color: var(--snow-950); box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.5); }
+      .label.light::before { background: var(--berry-800); }
+
+      .host { left: 870px; top: 604px; width: 300px; }
+      .host .crop { height: 312px; }
+      .elf { left: 1206px; top: 680px; width: 340px; padding: 14px 14px 10px; }
+      .elf .crop { height: 196px; }
+      .elf img { margin-top: -78px; }
+      .claim { left: 80px; top: 756px; width: 300px; padding: 4px 4px 0; }
+      .claim .crop { height: 166px; }
+
+      .foot { position: absolute; left: 80px; bottom: 34px; font-size: 15px; color: var(--snow-500); }
+    </style>
+  </head>
+  <body>
+    <div class="hairline"><i></i><i></i><i></i></div>
+
+    <div class="copy">
+      <div class="brand"><div class="logo"></div>Secret Santa</div>
+      <div class="kicker">Free, private, no accounts</div>
+      <h1>Draw names for your gift exchange</h1>
+      <p class="pitch">Share one link. Everyone picks their name, adds a wishlist, and unwraps a match in a live draw.</p>
+      <div class="url"><span class="dot"></span>giving.h14h.com</div>
+    </div>
+
+    <div class="wrap">
+      <div class="ribbon-v"></div>
+      <div class="ribbon-h"></div>
+      <div id="flakes"></div>
+    </div>
+
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><div class="addr"><b>giving.h14h.com</b>/r/••••••••••••</div></div>
+      <img src="raw/desktop-wrapped.png" alt="" />
+    </div>
+
+    <div class="label" style="left: 594px; top: 334px">Unwrap your match</div>
+    <div class="phone"><div class="screen"><img src="raw/phone-reveal-dark.png" alt="" /><div class="island"></div></div></div>
+
+    <div class="label light" style="left: 886px; top: 560px">Host controls &amp; live draw</div>
+    <div class="card host"><div class="crop"><img src="raw/host-panel.png" alt="" /></div></div>
+
+    <div class="label light" style="left: 1222px; top: 636px">Anonymous Elf Mail</div>
+    <div class="card elf"><div class="crop"><img src="raw/elf-mail.png" alt="" /></div></div>
+
+    <div class="label" style="left: 80px; top: 712px">Pick your name, set a PIN</div>
+    <div class="card claim"><div class="crop"><img src="raw/claim-pin.png" alt="" /></div></div>
+
+    <script>
+      // A light dusting of snow on the wrapping paper, placed deterministically.
+      const host = document.getElementById('flakes');
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      for (let i = 0; i < 46; i++) {
+        const f = document.createElement('i');
+        const s = 2 + rnd() * 4;
+        f.className = 'flake';
+        f.style.cssText = `left:${rnd() * 1000}px;top:${rnd() * 920}px;width:${s}px;height:${s}px;opacity:${0.35 + rnd() * 0.5}`;
+        host.appendChild(f);
+      }
+    </script>
+  </body>
+</html>

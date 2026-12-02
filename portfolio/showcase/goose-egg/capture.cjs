@@ -34,22 +34,17 @@ async function ready(page) {
   const tb = await p.locator(".table-toolbar").boundingBox();
   const rows = await p.locator("#leaders tr").nth(2).boundingBox();
   await p.screenshot({ path: raw("search.png"), clip: { x: tb.x - 12, y: tb.y - 12, width: tb.width + 24, height: rows.y + rows.height - tb.y + 12 } });
-  await p.fill("#search", "");
-  await p.evaluate(() => { document.getElementById("methodology").open = true; });
-  await p.locator("#methodology").scrollIntoViewIfNeeded();
-  await p.waitForTimeout(300);
   await p.close();
   // Scoring rules list alone, narrow enough to read in a close-up.
   const narrow = await browser.newContext({ viewport: { width: 660, height: 900 }, deviceScaleFactor: 2 });
   p = await narrow.newPage();
   await p.goto(URL, { waitUntil: "networkidle" });
   await ready(p);
-  await p.evaluate(() => { document.getElementById("methodology").open = true; });
-  await p.locator("#methodology").scrollIntoViewIfNeeded();
+  await p.click('.header a[href="#scoring-rules"]');
+  await p.waitForFunction(() => document.getElementById("rules-dialog").open);
   await p.waitForTimeout(300);
-  const ol = await p.locator(".rules").boundingBox();
-  const note = await p.locator(".methodology-body p").boundingBox();
-  await p.screenshot({ path: raw("rules-list.png"), clip: { x: ol.x - 16, y: ol.y - 14, width: ol.width + 20, height: note.y + note.height - ol.y + 26 } });
+  const ol = await p.locator("#rules-dialog .rules").boundingBox();
+  await p.screenshot({ path: raw("rules-list.png"), clip: { x: ol.x - 16, y: ol.y - 14, width: ol.width + 20, height: ol.height + 26 } });
   await p.close();
   // Inning-by-inning records dialog for the regular-season leader.
   const dlg = await browser.newContext({ viewport: { width: 1440, height: 700 }, deviceScaleFactor: 2 });

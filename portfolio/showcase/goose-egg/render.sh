@@ -6,6 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [[ "${1:-}" != "--no-capture" ]]; then node capture.cjs; fi
 node render.cjs
+node render.cjs compose-og.html og-image.png 1200 630
 python3 -I - "$PWD/showcase.png" "$PWD/../../shots/goose-egg.webp" <<'PY'
 import sys
 from PIL import Image
@@ -15,4 +16,4 @@ assert im.size == (1600, 1000), im.size
 im.save(dst, "WEBP", quality=85, method=6)
 print(dst, im.size)
 PY
-ls -la ../../shots/goose-egg.webp
+ls -la ../../shots/goose-egg.webp og-image.png

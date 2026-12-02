@@ -1,71 +1,143 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@500..800&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=block">
 <style>
-:root{--green:#153e35;--deep:#0f2f28;--paper:#f7f7f1;--surface:#fffefa;--lime:#d9ec92;--muted:#5b6a5f}
+:root{
+  --navy:#0f1929;
+  --navy-deep:#09101c;
+  --paper:#faf9f6;
+  --surface:#ffffff;
+  --ink:#111d30;
+  --muted:#585d66;
+  --seam:#c81e2b;
+  --seam-bright:#f0525e;
+  --yolk:#f2b705;
+  --dark-canvas:#0e1014;
+}
 *{box-sizing:border-box}html,body{margin:0}
-body{width:1600px;height:1000px;overflow:hidden;position:relative;background:var(--green);font-family:'DM Sans',sans-serif;color:var(--paper)}
-.bg{position:absolute;inset:0;background:radial-gradient(70% 70% at 78% 10%,rgb(217 236 146 / .16),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgb(0 0 0 / .25),transparent 60%)}
-.bg::after{content:'';position:absolute;left:-180px;top:520px;width:760px;height:900px;border-radius:50% 50% 46% 46% / 60% 60% 40% 40%;border:2px solid rgb(217 236 146 / .08);transform:rotate(-12deg)}
-.copy{position:absolute;left:72px;top:64px;width:500px}
+body{
+  width:1600px;height:1000px;overflow:hidden;position:relative;
+  background:var(--navy);
+  font-family:'Inter',system-ui,sans-serif;
+  font-feature-settings:'cv02','cv03','cv04','cv11';
+  color:var(--paper);
+}
+.bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(62% 62% at 78% 12%, rgb(200 30 43 / .20), transparent 58%),
+    radial-gradient(48% 55% at 14% 92%, rgb(242 183 5 / .12), transparent 55%),
+    radial-gradient(70% 70% at 0% 0%, rgb(255 255 255 / .04), transparent 50%);
+}
+/* Subtle stitched-baseball arc watermark */
+.bg::after{
+  content:'';position:absolute;left:-240px;top:460px;width:720px;height:860px;
+  border-radius:50% 50% 48% 48% / 60% 60% 40% 40%;
+  border:2px dashed rgb(240 82 94 / .16);
+  transform:rotate(-8deg);
+}
+.copy{position:absolute;left:72px;top:60px;width:500px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand svg{width:38px;height:38px;transform:rotate(-12deg)}
-.brand span{font:800 21px/1 Manrope;letter-spacing:.08em}
-h1{margin:30px 0 0;font:700 60px/1.02 Manrope;letter-spacing:-.035em;color:#fffefa}
-.pitch{margin:20px 0 0;font:400 21px/1.45 'DM Sans';color:rgb(247 247 241 / .8)}
-.url{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:9px 16px 9px 14px;border-radius:999px;background:rgb(217 236 146 / .14);box-shadow:inset 0 0 0 1px rgb(217 236 146 / .3);font:600 18px/1 'DM Sans';color:var(--lime)}
-.url i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
-.card{position:absolute;background:var(--surface);border-radius:18px;padding:16px 18px 18px;box-shadow:0 0 0 1px rgb(0 0 0 / .06),0 30px 60px -20px rgb(0 0 0 / .5),0 12px 24px -12px rgb(0 0 0 / .3);color:var(--green)}
-.label{display:flex;align-items:center;gap:9px;font:700 17px/1 Manrope;letter-spacing:-.01em;margin-bottom:12px;color:var(--green)}
-.label b{width:9px;height:9px;border-radius:50%;background:#4f8a2e;box-shadow:0 0 0 4px rgb(79 138 46 / .16)}
+.brand svg{width:38px;height:38px;display:block}
+.brand span{font:700 20px/1 'Inter',sans-serif;letter-spacing:.07em;color:#ffffff}
+h1{margin:28px 0 0;font:600 58px/1.04 'Inter',sans-serif;letter-spacing:-.035em;color:#ffffff}
+.pitch{margin:18px 0 0;font:400 20px/1.45 'Inter',sans-serif;color:rgb(250 249 246 / .78)}
+.url{
+  display:inline-flex;align-items:center;gap:9px;margin-top:22px;
+  padding:9px 16px 9px 14px;border-radius:999px;
+  background:rgb(255 255 255 / .07);
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .16);
+  font:500 17px/1 'Inter',sans-serif;color:#faf9f6;
+}
+.url i{width:8px;height:8px;border-radius:50%;background:var(--yolk);box-shadow:0 0 0 3px rgb(242 183 5 / .22)}
+
+.card{
+  position:absolute;background:var(--surface);border-radius:16px;
+  padding:16px 18px 18px;
+  box-shadow:0 0 0 1px rgb(0 0 0 / .08),0 30px 60px -20px rgb(0 0 0 / .55),0 12px 24px -12px rgb(0 0 0 / .32);
+  color:var(--ink);
+}
+.label{
+  display:flex;align-items:center;gap:9px;
+  font:600 16px/1 'Inter',sans-serif;letter-spacing:-.01em;
+  margin-bottom:12px;color:var(--ink);
+}
+.label b{width:8px;height:8px;border-radius:50%;background:var(--seam);box-shadow:0 0 0 3px rgb(200 30 43 / .14);flex-shrink:0}
 .crop{overflow:hidden;border-radius:10px;background:var(--paper)}
 .crop img{display:block;width:100%}
 .crop.dialog{background:var(--surface)}
 .crop.dialog img{width:calc(100% + 4px);margin:-2px}
-.browser{position:absolute;left:612px;top:58px;width:924px;border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px rgb(0 0 0 / .15),0 40px 80px -20px rgb(0 0 0 / .55)}
-.bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#e9ece3;border-bottom:1px solid rgb(21 62 53 / .1)}
-.bar i{width:11px;height:11px;border-radius:50%;background:rgb(21 62 53 / .18)}
-.bar span{margin-left:auto;margin-right:auto;transform:translateX(-24px);padding:4px 40px;border-radius:7px;background:rgb(255 255 255 / .7);font:500 13px/1 'DM Sans';color:var(--muted)}
+
+.browser{
+  position:absolute;left:608px;top:54px;width:928px;
+  border-radius:16px;overflow:hidden;background:var(--paper);
+  box-shadow:0 0 0 1px rgb(255 255 255 / .12),0 40px 80px -20px rgb(0 0 0 / .6);
+}
+.bar{
+  height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;
+  background:#eeece6;border-bottom:1px solid rgb(17 29 48 / .09);
+}
+.bar i{width:10px;height:10px;border-radius:50%;background:rgb(17 29 48 / .18)}
+.bar span{
+  margin-left:auto;margin-right:auto;transform:translateX(-24px);
+  padding:4px 40px;border-radius:7px;background:rgb(255 255 255 / .8);
+  font:500 12.5px/1 'Inter',sans-serif;color:var(--muted);
+}
 .browser img{display:block;width:100%}
-.phone{position:absolute;left:1308px;top:470px;width:250px;padding:9px;border-radius:46px;background:#0b1f1a;box-shadow:0 0 0 1px rgb(255 255 255 / .08),0 40px 70px -16px rgb(0 0 0 / .65)}
-.phone .screen{width:232px;border-radius:36px;overflow:hidden;background:var(--paper)}
-.phone img{display:block;width:232px;height:430px;object-fit:cover;object-position:top}
-.statusbar{height:36px;display:flex;align-items:center;padding:4px 0 0 30px;font:600 12px/1 'DM Sans';color:var(--green)}
-.phone::before{content:'';position:absolute;left:50%;top:18px;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#0b1f1a;z-index:2}
-.tag{position:absolute;display:flex;align-items:center;gap:9px;padding:10px 15px 10px 13px;border-radius:999px;background:var(--surface);color:var(--green);font:700 16px/1 Manrope;box-shadow:0 16px 30px -10px rgb(0 0 0 / .5)}
-.tag b{width:9px;height:9px;border-radius:50%;background:#4f8a2e;box-shadow:0 0 0 4px rgb(79 138 46 / .16)}
+
+.phone{
+  position:absolute;left:1312px;top:454px;width:248px;padding:9px;
+  border-radius:46px;background:#07090d;
+  box-shadow:0 0 0 1px rgb(255 255 255 / .14),0 40px 70px -16px rgb(0 0 0 / .75);
+}
+.phone .screen{width:230px;border-radius:36px;overflow:hidden;background:var(--dark-canvas)}
+.phone img{display:block;width:230px;height:446px;object-fit:cover;object-position:top}
+.statusbar{height:34px;display:flex;align-items:center;padding:4px 0 0 28px;font:600 12px/1 'Inter',sans-serif;color:#f3f4f6;background:var(--dark-canvas)}
+.phone::before{content:'';position:absolute;left:50%;top:18px;width:72px;height:19px;margin-left:-36px;border-radius:12px;background:#07090d;z-index:2}
 </style></head><body>
 <div class="bg"></div>
 
 <div class="copy">
-  <div class="brand"><svg viewBox="0 0 64 64"><path d="M32 7C18.5 7 12 28 12 39c0 12.5 8.5 19 20 19s20-6.5 20-19C52 28 45.5 7 32 7Z" fill="#d9ec92"/><path fill-rule="evenodd" d="M32 21.5c-5 0-8 6.6-8 13.8 0 7.6 3.3 11.7 8 11.7s8-4.1 8-11.7c0-7.2-3-13.8-8-13.8Zm0 5.3c1.9 0 3 3.6 3 8.5 0 5-1.1 6.6-3 6.6s-3-1.6-3-6.6c0-4.9 1.1-8.5 3-8.5Z" fill="#153e35"/></svg><span>GOOSE EGG</span></div>
+  <div class="brand">
+    <svg viewBox="0 0 64 64">
+      <defs><clipPath id="b-egg"><path d="M32 4C18 4 9 23.5 9 38.5C9 52 18.5 60 32 60C45.5 60 55 52 55 38.5C55 23.5 46 4 32 4Z"/></clipPath></defs>
+      <path d="M32 4C18 4 9 23.5 9 38.5C9 52 18.5 60 32 60C45.5 60 55 52 55 38.5C55 23.5 46 4 32 4Z" fill="#faf9f6"/>
+      <g clip-path="url(#b-egg)" fill="none" stroke="#c81e2b" stroke-linecap="round">
+        <path d="M16 8Q21.5 34.5 13.5 58M48 8Q42.5 34.5 50.5 58" stroke-width="2.5"/>
+        <path d="M15.1 19.5L19.8 17.9M16.4 26.2L21.1 25.3M16.7 33.2L21.4 33.2M16.1 40.2L20.8 41.1M14.6 47.2L19.3 48.8M48.9 19.5L44.2 17.9M47.6 26.2L42.9 25.3M47.3 33.2L42.6 33.2M47.9 40.2L43.2 41.1M49.4 47.2L44.7 48.8" stroke-width="2"/>
+      </g>
+      <circle cx="32" cy="37" r="8.2" fill="#f2b705"/>
+      <path d="M28.3 33.6A5 5 0 0 1 32.3 31.9" fill="none" stroke="#fef3c7" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+    <span>GOOSE EGG</span>
+  </div>
   <h1>2026 MLB Goose Egg leaders</h1>
-  <p class="pitch">Relief pitchers ranked by scoreless late innings in close games, scored from MLB play-by-play.</p>
+  <p class="pitch">Relief pitchers ranked by scoreless late innings in close games — with SV, HLD, K &amp; ERA from live MLB play-by-play.</p>
   <div class="url"><i></i>goose-egg.h14h.com</div>
 </div>
 
 <div class="browser"><div class="bar"><i></i><i></i><i></i><span>goose-egg.h14h.com</span></div><img src="raw/desktop-regular.png" alt=""></div>
 
-<div class="card" style="left:72px;top:448px;width:500px">
+<div class="card" style="left:72px;top:446px;width:500px">
   <div class="label"><b></b>What counts as a Goose Egg</div>
   <div class="crop"><img src="raw/rules-list.png" alt=""></div>
 </div>
 
 <div class="card" style="left:72px;top:704px;width:500px">
   <div class="label"><b></b>Search pitchers, export CSV</div>
-  <div class="crop" style="height:150px"><img src="raw/search.png" alt=""></div>
+  <div class="crop" style="height:152px"><img src="raw/search.png" alt=""></div>
 </div>
 
-<div class="card" style="left:596px;top:548px;width:444px">
-  <div class="label"><b></b>Inning-by-inning records</div>
-  <div class="crop dialog" style="height:292px"><img src="raw/dialog.png" alt=""></div>
+<div class="card" style="left:596px;top:524px;width:448px">
+  <div class="label"><b></b>Inning-by-inning records &amp; pitching line</div>
+  <div class="crop dialog" style="height:316px"><img src="raw/dialog.png" alt=""></div>
 </div>
 
-<div class="phone"><div class="screen"><div class="statusbar"></div><img src="raw/mobile-postseason.png" alt=""></div></div>
+<div class="phone"><div class="screen"><div class="statusbar"></div><img src="raw/mobile-dark.png" alt=""></div></div>
 
-<div class="card" style="left:1060px;top:770px;width:214px;padding:14px 14px 14px">
-  <div class="label" style="line-height:1.2;align-items:flex-start"><b style="margin-top:5px"></b>Season toggle, live auto-refresh</div>
+<div class="card" style="left:1066px;top:772px;width:222px;padding:14px">
+  <div class="label" style="line-height:1.22;align-items:flex-start"><b style="margin-top:4px"></b>Light &amp; dark mode, live season toggle</div>
   <div class="crop"><img src="raw/tabs.png" alt=""></div>
 </div>
 </body></html>
